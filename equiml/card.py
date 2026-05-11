@@ -23,38 +23,28 @@ logger = logging.getLogger(__name__)
 
 _TEMPLATE_FILENAME = "model_card_template.md.j2"
 
-_TODO_PLACEHOLDER = "TODO(maintainer): fill in"
-
-
 @dataclass
 class CardConfig:
     """Author-supplied context the audit cannot know."""
 
-    model_name: str = "TODO(maintainer): name your model"
-    model_version: str = _TODO_PLACEHOLDER
-    model_type: str = _TODO_PLACEHOLDER
-    description: str = (
-        "TODO(maintainer): one paragraph in your own voice. What does this "
-        "model do? Why does it exist? What outcome does it influence?"
-    )
+    model_name: str = ""
+    model_version: str = ""
+    model_type: str = ""
+    description: str = ""
     license: str = "unspecified"
-    contact: str = _TODO_PLACEHOLDER
+    contact: str = ""
     intended_use: dict = field(default_factory=lambda: {
-        "primary_use": _TODO_PLACEHOLDER,
-        "primary_users": _TODO_PLACEHOLDER,
-        "out_of_scope": [_TODO_PLACEHOLDER],
+        "primary_use": "",
+        "primary_users": "",
+        "out_of_scope": [],
     })
     training_data: dict = field(default_factory=lambda: {
-        "source": _TODO_PLACEHOLDER,
-        "preprocessing": _TODO_PLACEHOLDER,
-        "notes": _TODO_PLACEHOLDER,
+        "source": "",
+        "preprocessing": "",
+        "notes": "",
     })
-    ethical_considerations: list = field(default_factory=lambda: [
-        _TODO_PLACEHOLDER + ": list the ethical risks you have considered.",
-    ])
-    caveats: list = field(default_factory=lambda: [
-        _TODO_PLACEHOLDER + ": list deployment caveats specific to this model.",
-    ])
+    ethical_considerations: list = field(default_factory=list)
+    caveats: list = field(default_factory=list)
 
 
 def load_card_config(path: str | Path) -> CardConfig:
