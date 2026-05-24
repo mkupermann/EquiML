@@ -38,7 +38,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=7.0", "flake8>=4.0", "coverage>=6.0"]
+dev = ["pytest>=8.4.2", "flake8>=4.0", "coverage>=6.0"]
 
 [project.urls]
 Homepage = "https://github.com/mkupermann/EquiML"
